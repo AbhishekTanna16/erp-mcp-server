@@ -9,9 +9,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "start": "node dist/src/server.js",
-    "dev": "npm run build && node dist/src/server.js",
+    "build": "node init && tsc -p tsconfig.json",
+    "start": "node init && node dist/src/server.js",
+    "dev": "node init && npm run build && node dist/src/server.js",
     "mock": "npm run build && node dist/scripts/mock-erp.js",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
+    "node-fetch": "^3.3.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
