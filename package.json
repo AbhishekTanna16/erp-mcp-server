@@ -1,0 +1,30 @@
+{
+  "name": "erp-mcp-server",
+  "version": "1.0.0",
+  "description": "Remote MCP server template that gives Claude safe, read-only access to an ERP's REST API, with a mock ERP for tests.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "dev": "npm run build && node dist/src/server.js",
+    "mock": "npm run build && node dist/scripts/mock-erp.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "token:new": "node -e \"console.log(require('crypto').randomBytes(32).toString('base64url'))\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
