@@ -4,6 +4,10 @@ A small, secure **remote MCP server** that lets Claude answer questions from you
 
 It is a template: point it at your ERP's REST API, adjust the resource table, deploy the container, and add it to Claude as a custom connector.
 
+[![How erp-mcp-server works: Claude asks, the server checks the token, uses a read-only key Claude never sees, logs the call and answers](docs/erp-mcp-demo.gif)](docs/erp-mcp-demo.mp4)
+
+*How it works, in about a minute. Click the preview for the full video with sound ([docs/erp-mcp-demo.mp4](docs/erp-mcp-demo.mp4), 64 s).*
+
 ```
 Claude ──(HTTPS + access token)──▶ MCP server ──(HTTPS + read-only key)──▶ your ERP API
                                      │
